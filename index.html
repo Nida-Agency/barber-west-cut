@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Westcut Barber Shop — Yverdon-les-Bains</title>
+  <meta name="description" content="Westcut Barbershop à Yverdon-les-Bains. Coupe, barbe, style sur mesure. Réservez maintenant.">
+  <meta property="og:title" content="Westcut Barber Shop">
+  <meta property="og:description" content="Barbershop premium à Yverdon-les-Bains">
+  <meta property="og:image" content="salon-bg.jpg">
+  <link rel="icon" href="https://www.west-cut.com/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── RESET & ROOT ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #1a1a1a;
+      --bg-dark:  #141414;
+      --bg-card:  #1e1e1e;
+      --gold:     #c9a96e;
+      --gold-dim: rgba(201,169,110,0.15);
+      --text:     #f5f5f5;
+      --muted:    #aaaaaa;
+      --border:   rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grain overlay for premium feel */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ─── LAYOUT ───────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section { position: relative; }
+
+    /* ─── HEADER ───────────────────────────────────── */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      transition: background 0.5s ease, backdrop-filter 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    #header.scrolled {
+      background: rgba(20,20,20,0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 2px 40px rgba(255,255,255,0.05);
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-logo img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #f5f5f5;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    nav a:hover { color: var(--text); }
+    nav a:hover::after { transform: scaleX(1); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      padding: 6px;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text);
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: rgba(10,10,10,0.98);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu a {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      transition: color 0.3s;
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ─── HERO ─────────────────────────────────────── */
+    #home {
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('salon-bg.jpg') center top / cover no-repeat;
+      transform: scale(1.08);
+      transition: transform 8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+
+    .hero-bg.zoomed { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,0.56);
+    }
+
+    /* radial vignette */
+    .hero-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(10,10,10,0.5) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      animation: heroIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-logo {
+      width: 350px;
+      height: 350px;
+      object-fit: contain;
+      margin: 0 auto 24px;
+      filter: brightness(0) invert(1);
+      transition: filter 0.35s ease, transform 0.35s ease;
+      animation: logoFadeIn 1.6s ease forwards;
+    }
+
+    .hero-logo:hover {
+      filter: brightness(0) invert(1) drop-shadow(0 0 20px rgba(255,255,255,0.3)) drop-shadow(0 8px 32px rgba(0,0,0,0.8));
+      transform: scale(1) translateY(-4px);
+    }
+
+    @keyframes logoFadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(14px, 2vw, 19px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 52px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── BUTTONS ──────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 36px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      border: 1.5px solid transparent;
+      transition: all 0.35s ease;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: transparent;
+      color: var(--gold);
+      box-shadow: 0 0 30px rgba(201,169,110,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: rgba(255,255,255,0.55);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 30px rgba(201,169,110,0.4);
+    }
+
+    /* ─── SCROLL INDICATOR ─────────────────────────── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.35);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50%       { opacity: 0.7; transform: scaleY(0.6); }
+    }
+
+    /* ─── SECTION SHARED ───────────────────────────── */
+    .section-pad { padding: 110px 48px; }
+
+    .label {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-h2 {
+      font-size: clamp(30px, 5vw, 54px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--text);
+      text-shadow: 0 0 80px rgba(255,255,255,0.05);
+      margin-bottom: 64px;
+    }
+
+    /* gold accent under heading */
+    .section-h2 span { color: var(--gold); }
+
+    /* ─── DIVIDER ──────────────────────────────────── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    }
+
+    /* ─── STATS ────────────────────────────────────── */
+    #stats {
+      background: var(--bg-dark);
+      padding: 88px 48px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .stat-cell {
+      padding: 48px 40px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .stat-cell:last-child { border-right: none; }
+
+    .stat-num {
+      font-size: clamp(56px, 9vw, 88px);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-desc {
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── TEAM ─────────────────────────────────────── */
+    #equipe { background: var(--bg); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 30px rgba(255,255,255,0.08), 0 0 60px rgba(255,255,255,0.04);
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .team-card:nth-child(1) { animation: floatCard 7s ease-in-out infinite 0s; }
+    .team-card:nth-child(2) { animation: floatCard 7s ease-in-out infinite 1.2s; }
+    .team-card:nth-child(3) { animation: floatCard 7s ease-in-out infinite 2.4s; }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    .team-card:hover {
+      box-shadow:
+        0 0 40px rgba(255,255,255,0.12),
+        0 0 80px rgba(255,255,255,0.05),
+        0 0 30px rgba(201,169,110,0.12);
+      border-color: rgba(201,169,110,0.2);
+    }
+
+    .team-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: top center;
+      background: #252525;
+      filter: grayscale(15%);
+      transition: filter 0.5s ease;
+    }
+
+    .team-card:hover .team-photo { filter: grayscale(0%); }
+
+    .team-body {
+      padding: 24px 24px 20px;
+    }
+
+    .team-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .team-role {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .team-bio {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .team-socials {
+      display: flex;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .team-socials a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+
+    .team-socials a:hover { color: var(--gold); }
+
+    .ic { width: 14px; height: 14px; flex-shrink: 0; fill: currentColor; }
+
+    /* ─── SERVICES ─────────────────────────────────── */
+    #services { background: var(--bg-dark); }
+
+    .services-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .price-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: default;
+      transition: padding-left 0.3s, border-color 0.3s;
+      gap: 16px;
+    }
+
+    .price-row:last-child { border-bottom: none; }
+
+    .price-row:hover {
+      padding-left: 14px;
+      border-bottom-color: rgba(201,169,110,0.4);
+    }
+
+    .price-row:hover .price-name { color: var(--gold); }
+
+    .price-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.3s;
+    }
+
+    .price-dots {
+      flex: 1;
+      height: 1px;
+      background: repeating-linear-gradient(
+        to right,
+        var(--border) 0, var(--border) 4px,
+        transparent 4px, transparent 10px
+      );
+      margin: 0 12px;
+    }
+
+    .price-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .services-aside {
+      position: sticky;
+      top: 120px;
+    }
+
+    .services-aside p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    /* ─── CONTACT ──────────────────────────────────── */
+    #contact { background: var(--bg); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: start;
+    }
+
+    .info-block {
+      margin-bottom: 36px;
+    }
+
+    .info-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .info-text {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .info-text a {
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+
+    .info-text a:hover { color: var(--gold); }
+
+    .hours-table {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .hour-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .hour-row:last-child { border-bottom: none; }
+    .hour-day { color: var(--text); font-weight: 500; }
+    .hour-time { color: var(--muted); }
+    .hour-closed { color: #444; font-style: italic; }
+
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      padding-top: 24px;
+    }
+
+    .contact-headline {
+      font-size: clamp(32px, 4.5vw, 54px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .contact-headline em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .contact-tagline {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ─── FOOTER ───────────────────────────────────── */
+    footer {
+      background: #0d0d0d;
+      border-top: 1px solid var(--border);
+      padding: 36px 48px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo img {
+      height: 32px;
+      width: 32px;
+      object-fit: contain;
+      filter: brightness(0) invert(0.5);
+    }
+
+    .footer-brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: #555;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #555;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ─── FIXED BUTTONS ────────────────────────────── */
+    .fixed-cta {
+      position: fixed;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .fixed-cta.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Bottom Left — gold pill */
+    #cta-left {
+      bottom: 24px;
+      left: 24px;
+      padding: 13px 26px;
+      background: var(--gold);
+      color: #000;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      box-shadow: 0 0 25px rgba(201,169,110,0.5), 0 0 50px rgba(201,169,110,0.2);
+      transform: translateY(16px);
+    }
+
+    #cta-left.show { transform: translateY(0); }
+
+    #cta-left:hover {
+      background: #000;
+      color: var(--gold);
+      box-shadow: 0 0 35px rgba(201,169,110,0.6), 0 0 70px rgba(201,169,110,0.25);
+    }
+
+    /* Bottom Right — dark pill with gold border */
+    #cta-right {
+      bottom: 24px;
+      right: 24px;
+      padding: 13px 26px;
+      background: #0d0d0d;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      animation: pulseRing 2.8s ease-in-out infinite;
+      transform: translateY(16px);
+    }
+
+    #cta-right.show { transform: translateY(0); }
+
+    #cta-right:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(201,169,110,0.4),
+                    0 0 20px rgba(201,169,110,0.15);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(201,169,110,0),
+                    0 0 30px rgba(201,169,110,0.35);
+      }
+    }
+
+    /* ─── ANIMATIONS ───────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fade-up.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up[data-delay="1"] { transition-delay: 0.12s; }
+    .fade-up[data-delay="2"] { transition-delay: 0.24s; }
+    .fade-up[data-delay="3"] { transition-delay: 0.36s; }
+    .fade-up[data-delay="4"] { transition-delay: 0.48s; }
+
+    /* ─── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-wrap { grid-template-columns: 1fr; gap: 48px; }
+      .services-aside { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      #header { padding: 16px 20px; }
+      nav { display: none; }
+      .hamburger { display: flex; }
+
+      .section-pad { padding: 80px 20px; }
+      #stats { padding: 64px 20px; }
+      footer { padding: 32px 20px; }
+
+      .hero-logo { width: 220px; height: 220px; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .hero-buttons .btn { width: 100%; max-width: 280px; }
+
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-cell:last-child { border-bottom: none; }
+
+      .team-grid { grid-template-columns: 1fr; }
+      .team-card { animation: none !important; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 56px; }
+
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+
+      #cta-left { bottom: 16px; left: 12px; padding: 11px 18px; font-size: 10px; }
+      #cta-right { bottom: 16px; right: 12px; padding: 11px 18px; font-size: 10px; }
+    }
+
+    @media (max-width: 480px) {
+      .cta-group { flex-direction: column; }
+      .cta-group .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════ -->
+<header id="header">
+  <a href="#home" class="header-logo">
+    <img src="logo-skull.png" alt="Westcut">
+    <span class="logo-text">WESTCUT</span>
+  </a>
+
+  <nav>
+    <a href="#equipe">L'Équipe</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu mobile">
+  <a href="#equipe"  class="mob-link">L'Équipe</a>
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#contact"  class="mob-link">Contact</a>
+  <a href="https://www.west-cut.com/profile" target="_blank" class="mob-link" style="color:var(--gold)">Réserver</a>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════ -->
+<section id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <img src="logo-skull.png" alt="Westcut" class="hero-logo">
+    <p class="hero-subtitle">Barbershop — Yverdon-les-Bains</p>
+    <div class="hero-buttons">
+      <a href="https://www.west-cut.com/profile" target="_blank" class="btn btn-gold">
+        Réserver
+      </a>
+      <a href="tel:+41796772242" class="btn btn-outline">
+        📞 Appeler
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-hint-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ══════════════════════════════════════════════════
+     STATS
+══════════════════════════════════════════════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-cell fade-up">
+        <div class="stat-num" data-count="15" data-suffix=" ans">0</div>
+        <div class="stat-desc">D'expérience</div>
+      </div>
+      <div class="stat-cell fade-up" data-delay="1">
+        <div class="stat-num" data-count="200" data-prefix="+">0</div>
+        <div class="stat-desc">Coupes réalisées</div>
+      </div>
+      <div class="stat-cell fade-up" data-delay="2">
+        <div class="stat-num" data-count="200" data-prefix="+">0</div>
+        <div class="stat-desc">Clients satisfaits</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ══════════════════════════════════════════════════
+     ÉQUIPE
+══════════════════════════════════════════════════════ -->
+<section id="equipe" class="section-pad">
+  <div class="container">
+    <span class="label fade-up">Notre équipe</span>
+    <h2 class="section-h2 fade-up" data-delay="1">Les Artisans<br><span>du Style</span></h2>
+
+    <div class="team-grid">
+
+      <!-- Valon -->
+      <div class="team-card fade-up">
+        <img
+          class="team-photo"
+          src="https://www.west-cut.com/_next/static/media/far-valon.118acc64.png"
+          alt="Valon — Fondateur"
+          loading="lazy"
+        >
+        <div class="team-body">
+          <div class="team-name">Valon</div>
+          <div class="team-role">Fondateur</div>
+          <p class="team-bio">Passionate visionary founder who is the soul of the salon. With years of experience in grooming, he created a space where style, precision and ambiance meet.</p>
+          <div class="team-socials">
+            <a href="https://www.instagram.com/westcut.barbershop/" target="_blank" rel="noopener">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              @westcut
+            </a>
+            <a href="https://www.facebook.com/p/West-Cut-barbershop-100063563440669/" target="_blank" rel="noopener">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mérick -->
+      <div class="team-card fade-up" data-delay="2">
+        <img
+          class="team-photo"
+          src="https://www.west-cut.com/_next/static/media/far-merick.9dd975bc.png"
+          alt="Mérick — Barbier"
+          loading="lazy"
+        >
+        <div class="team-body">
+          <div class="team-name">Mérick</div>
+          <div class="team-role">Barbier Indépendant</div>
+          <p class="team-bio">Trained in Paris, specialized in barbering for ten years. Combines retro and modern styles with Rock'n'Roll energy.</p>
+          <div class="team-socials">
+            <a href="https://www.instagram.com/merick_barber/" target="_blank" rel="noopener">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              @merick_barber
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ismael -->
+      <div class="team-card fade-up" data-delay="3">
+        <img
+          class="team-photo"
+          src="https://www.west-cut.com/_next/static/media/far-ismael.738c3ec8.png"
+          alt="Ismael — Barbier"
+          loading="lazy"
+        >
+        <div class="team-body">
+          <div class="team-name">Ismael</div>
+          <div class="team-role">Barbier Indépendant</div>
+          <p class="team-bio">Five years barbering experience, qualified in Spain and France. Focuses on creating personalized styles that truly reflect each client.</p>
+          <div class="team-socials">
+            <a href="https://www.instagram.com/ismabarber10/" target="_blank" rel="noopener">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              @ismabarber10
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ══════════════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════════════════ -->
+<section id="services" class="section-pad">
+  <div class="container">
+    <div class="services-wrap">
+
+      <!-- Price list -->
+      <div>
+        <span class="label fade-up">Tarifs</span>
+        <h2 class="section-h2 fade-up" data-delay="1">Nos<br><span>Services</span></h2>
+
+        <div class="price-list fade-up" data-delay="2">
+          <div class="price-row">
+            <span class="price-name">Coupe</span>
+            <span class="price-dots"></span>
+            <span class="price-val">34 CHF</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Coupe + Barbe</span>
+            <span class="price-dots"></span>
+            <span class="price-val">44 CHF</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Coupe Étudiant</span>
+            <span class="price-dots"></span>
+            <span class="price-val">29 CHF</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Coupe + Barbe Étudiant</span>
+            <span class="price-dots"></span>
+            <span class="price-val">36 CHF</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Barbe Seule</span>
+            <span class="price-dots"></span>
+            <span class="price-val">22 CHF</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Crâne Rasé + Barbe</span>
+            <span class="price-dots"></span>
+            <span class="price-val">28 CHF</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Enfant (moins de 12 ans)</span>
+            <span class="price-dots"></span>
+            <span class="price-val">26 CHF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aside -->
+      <div class="services-aside fade-up" data-delay="2">
+        <span class="label">Notre promesse</span>
+        <h3 style="font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:0.04em;margin:12px 0 20px;color:var(--text)">
+          Votre style,<br>notre expertise.
+        </h3>
+        <p>Services de barbier professionnels à Yverdon-les-Bains. Chaque coupe est un art — nous prenons le temps de comprendre votre style et de le sublimer.</p>
+        <a href="https://www.west-cut.com/profile" target="_blank" class="btn btn-gold" style="margin-top:8px">
+          Prendre rendez-vous
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ══════════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════════════ -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Info column -->
+      <div class="fade-up">
+        <span class="label">Nous trouver</span>
+
+        <div class="info-block" style="margin-top:20px">
+          <span class="info-label">Adresse</span>
+          <div class="info-text">
+            Rue des Remparts 15<br>
+            1400 Yverdon-les-Bains<br>
+            Suisse
+          </div>
+        </div>
+
+        <div class="info-block">
+          <span class="info-label">Téléphone</span>
+          <div class="info-text">
+            <a href="tel:+41796772242">079 677 22 42</a>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <span class="info-label">Horaires d'ouverture</span>
+          <div class="hours-table">
+            <div class="hour-row">
+              <span class="hour-day">Mardi — Vendredi</span>
+              <span class="hour-time">07:30 – 18:30</span>
+            </div>
+            <div class="hour-row">
+              <span class="hour-day">Samedi</span>
+              <span class="hour-time">07:30 – 14:00</span>
+            </div>
+            <div class="hour-row">
+              <span class="hour-day">Dimanche</span>
+              <span class="hour-closed">Fermé</span>
+            </div>
+            <div class="hour-row">
+              <span class="hour-day">Lundi</span>
+              <span class="hour-closed">Fermé</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <span class="info-label">Réseaux sociaux</span>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:4px">
+            <a href="https://www.instagram.com/westcut.barbershop/" target="_blank" rel="noopener"
+               style="font-size:13px;color:var(--muted);transition:color .3s"
+               onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">
+              Instagram
+            </a>
+            <a href="https://www.facebook.com/p/West-Cut-barbershop-100063563440669/" target="_blank" rel="noopener"
+               style="font-size:13px;color:var(--muted);transition:color .3s"
+               onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">
+              Facebook
+            </a>
+            <a href="https://www.tiktok.com/@westcutofficial/" target="_blank" rel="noopener"
+               style="font-size:13px;color:var(--muted);transition:color .3s"
+               onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">
+              TikTok
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA column -->
+      <div class="contact-right fade-up" data-delay="2">
+        <p class="contact-headline">
+          Prêt pour un<br><em>nouveau style ?</em>
+        </p>
+        <p class="contact-tagline">
+          Ready for a change? Book today and<br>discover the Westcut difference.
+        </p>
+        <div class="cta-group">
+          <a href="https://www.west-cut.com/profile" target="_blank" class="btn btn-gold">
+            Réserver maintenant
+          </a>
+          <a href="tel:+41796772242" class="btn btn-outline">
+            079 677 22 42
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img
+        src="https://www.west-cut.com/favicon.ico"
+        alt="Westcut"
+        onerror="this.style.display='none'"
+      >
+      <span class="footer-brand">Westcut</span>
+    </div>
+
+    <span class="footer-copy">© 2025 Westcut. Tous droits réservés.</span>
+
+    <div class="footer-links">
+      <a href="https://www.instagram.com/westcut.barbershop/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/p/West-Cut-barbershop-100063563440669/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@westcutofficial/" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════════
+     FIXED CTAs
+══════════════════════════════════════════════════════ -->
+<a href="https://www.west-cut.com/profile" target="_blank" class="fixed-cta" id="cta-left">
+  Réserver
+</a>
+<a href="https://www.west-cut.com/profile" target="_blank" class="fixed-cta" id="cta-right">
+  Réserver
+</a>
+
+
+<!-- ══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════ -->
+<script>
+  /* ── Header scroll ── */
+  const header   = document.getElementById('header');
+  const ctaLeft  = document.getElementById('cta-left');
+  const ctaRight = document.getElementById('cta-right');
+
+  function onScroll() {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 50);
+    ctaLeft.classList.toggle('show',  y > 80);
+    ctaRight.classList.toggle('show', y > 80);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ── Hero subtle parallax ── */
+  const heroBg = document.getElementById('heroBg');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < window.innerHeight) {
+      heroBg.style.transform = `translateY(${window.scrollY * 0.25}px)`;
+    }
+  }, { passive: true });
+
+  /* ── Hero bg zoom-in on load ── */
+  requestAnimationFrame(() => {
+    setTimeout(() => heroBg.classList.add('zoomed'), 80);
+  });
+
+  /* ── Hamburger ── */
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function toggleMenu(open) {
+    hamburger.classList.toggle('open', open);
+    mobileMenu.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  hamburger.addEventListener('click', () => toggleMenu(!mobileMenu.classList.contains('open')));
+
+  document.querySelectorAll('.mob-link').forEach(link => {
+    link.addEventListener('click', () => toggleMenu(false));
+  });
+
+  mobileMenu.addEventListener('click', (e) => {
+    if (e.target === mobileMenu) toggleMenu(false);
+  });
+
+  /* ── Intersection Observer — fade-up ── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  /* ── Counter animation ── */
+  function runCounter(el) {
+    const target = parseInt(el.dataset.count, 10);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const dur    = 1600;
+    const start  = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - start) / dur, 1);
+      // ease-out-expo
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      el.textContent = prefix + Math.round(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('[data-count]').forEach(runCounter);
+        counterIO.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('#stats .container').forEach(el => counterIO.observe(el));
+</script>
+</body>
+</html>
